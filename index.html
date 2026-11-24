@@ -51,28 +51,20 @@ a{color:inherit}
 .tear svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* ---------- intro ---------- */
-#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;cursor:pointer}
-#intro .door{position:absolute;top:0;bottom:0;width:50.5%;background:var(--wine-deep);transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
-#intro .door::before{content:"";position:absolute;inset:0;background:inherit;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .9  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-#intro .door.l{left:0;box-shadow:inset -18px 0 30px -20px rgba(0,0,0,.6)}
-#intro .door.r{right:0;box-shadow:inset 18px 0 30px -20px rgba(0,0,0,.6)}
-#intro .inner{position:relative;z-index:2;text-align:center;color:var(--cream);transition:opacity .6s,transform .8s}
-#intro .pre{font-family:var(--serif);letter-spacing:.35em;text-transform:uppercase;font-size:13px;opacity:.8;margin-bottom:26px}
-.seal{width:132px;height:132px;margin:0 auto;border-radius:50%;position:relative;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%, #b4343e, #861b25 45%, #5d0f17 100%);
-  box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 -6px 14px rgba(0,0,0,.35), inset 0 6px 10px rgba(255,255,255,.15);
-  animation:sealPulse 2.6s ease-in-out infinite}
-.seal::before{content:"";position:absolute;inset:-9px;border-radius:50%;z-index:-1;
-  background:conic-gradient(from 0deg,#7a1720,#9c2530,#6a121b,#a32a35,#7a1720,#8d1f29,#6a121b,#9c2530,#7a1720);
-  border-radius:47% 53% 44% 56% / 55% 46% 54% 45%;filter:blur(.3px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
-.seal::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px solid rgba(255,220,210,.35);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
-.seal span{font-family:var(--script);font-size:46px;color:#f3cfc4;text-shadow:0 -1px 0 rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.25);position:relative;z-index:1}
-#intro .hint{margin-top:30px;font-size:13px;letter-spacing:.12em;opacity:.75;animation:blink 2.4s ease-in-out infinite}
-#intro.open .door.l{transform:translateX(-102%)}
-#intro.open .door.r{transform:translateX(102%)}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;cursor:pointer;color:var(--cream);overflow:hidden}
+#intro::before,#intro::after{content:"";position:absolute;inset-block:0;width:50.5%;background:#401219;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+#intro::before{left:0}
+#intro::after{right:0}
+#intro.open{pointer-events:none}
+#intro.open::before{transform:translateX(-102%)}
+#intro.open::after{transform:translateX(102%)}
+#intro[hidden]{display:none}
+#intro .inner{position:relative;z-index:1;text-align:center;transition:opacity .6s,transform .8s}
 #intro.open .inner{opacity:0;transform:scale(1.15)}
-#intro.gone{display:none}
+#intro .pre,#intro .hint{position:absolute;left:50%;width:max-content;max-width:90vw;transform:translateX(-50%)}
+#intro .pre{bottom:calc(100% + 24px);font:500 14px/1.4 var(--serif);letter-spacing:.24em;text-transform:uppercase}
+#intro .hint{top:calc(100% + 22px);font-size:13px;letter-spacing:.12em;animation:blink 2.4s ease-in-out infinite}
+.seal{display:block;width:clamp(136px,44vmin,270px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 9px 8px #1e0207a8);animation:sealPulse 3.8s ease-in-out infinite}
 @keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:.85}}
 
@@ -91,9 +83,7 @@ a{color:inherit}
 #hero .scroll-hint{margin-top:12px;width:18px;height:19px;border:0;border-radius:0}
 #hero .scroll-hint::after{width:10px;height:10px;top:0;background:none;border-right:1px solid var(--cream);border-bottom:1px solid var(--cream);transform:translate(-50%,0) rotate(45deg);animation:coverArrow 2.1s ease-in-out infinite}
 @keyframes coverArrow{50%{transform:translate(-50%,5px) rotate(45deg);opacity:.55}}
-#hero .petals{z-index:2}
-#hero .petals::before{display:none}
-.flake.crystal{border-radius:0;background:none;color:#fff1eb;text-align:center;line-height:1;text-shadow:0 0 8px #f7dfd2}
+.flake.crystal{border-radius:0;background:none;color:#fff1eb;text-align:center;line-height:1;text-shadow:0 0 2px #896675,0 0 8px #f7dfd2}
 .kicker{font-family:var(--serif);letter-spacing:.18em;text-transform:uppercase;font-size:clamp(16px,4.4vw,20px)}
 .names{font-family:var(--script);font-size:clamp(46px,13vw,74px);line-height:1.05;margin:4px 0 26px;font-weight:400}
 .names .amp{font-size:.8em;margin:0 .1em}
@@ -106,9 +96,9 @@ a{color:inherit}
 .scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--cream);transform:translateX(-50%);animation:wheel 1.8s ease-in-out infinite}
 @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
 
-/* petals */
-.petals{position:absolute;inset:0;pointer-events:none;z-index:0}.petals::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(36,3,9,.22));pointer-events:none}
-.flake{position:absolute;top:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,0) 72%);animation:snow linear infinite;will-change:transform}
+/* ---------- snowfall ---------- */
+.snowfall{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
+.flake{position:absolute;top:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,0) 72%);filter:drop-shadow(0 0 1px #79545e66);animation:snow linear infinite}
 @keyframes snow{
   0%{transform:translate3d(0,-3vh,0)}
   25%{transform:translate3d(var(--sway),27vh,0)}
@@ -120,14 +110,17 @@ a{color:inherit}
 /* ---------- calendar ---------- */
 .date-big{font-family:var(--serif);font-size:clamp(34px,10vw,48px);display:flex;justify-content:center;align-items:center;gap:10px;margin:34px 0 22px;letter-spacing:.02em}
 .date-big i{width:1.5px;height:.9em;background:var(--ink);opacity:.55}
-.cal{max-width:360px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);row-gap:10px;font-size:15px}
-.cal .dn{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-bottom:6px}
-.cal .d{height:38px;display:grid;place-items:center;position:relative}
-.cal .d.hit{color:var(--cream);font-weight:500}
-.cal .d.hit svg{position:absolute;width:46px;height:46px;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);z-index:-1;transition:transform .9s cubic-bezier(.3,1.6,.5,1) .5s}
-.cal.in .d.hit svg{transform:translate(-50%,-50%) scale(1);animation:beat 1.8s ease-in-out 1.6s infinite}
-.cal .d.hit span{position:relative;z-index:1}
-@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}15%{transform:translate(-50%,-50%) scale(1.14)}30%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(-50%,-50%) scale(1.08)}}
+.calendar-card{position:relative;isolation:isolate;width:min(100%,480px);aspect-ratio:1.1;margin:0 auto;color:#fff4df;container-type:inline-size}
+.calendar-card::before{content:"";position:absolute;inset:0;z-index:-1;background:url("img/calendar-velvet.webp") center/100% 100% no-repeat;filter:drop-shadow(0 12px 13px #4a0f1729)}
+.calendar-content{position:absolute;inset:24% 17% 15%;text-shadow:0 1px 2px #250409}
+.calendar-month{font:400 clamp(32px,13cqw,62px)/.95 var(--script);margin:0 0 4cqw}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:.3cqw;font:italic 500 clamp(16px,5.7cqw,27px)/1 var(--serif)}
+.cal .dn{font-size:clamp(10px,3.35cqw,16px);text-transform:uppercase;letter-spacing:.035em;padding-bottom:1.8cqw}
+.cal .d{height:6.7cqw;display:grid;place-items:center;position:relative}
+.cal .d.hit{color:#fff8e6;font-weight:600}
+.cal .d.hit svg{position:absolute;z-index:1;inset:50% auto auto 50%;width:8.8cqw;height:8.2cqw;overflow:visible;transform:translate(-50%,-50%) rotate(-8deg) scale(.65);opacity:0;transition:transform .75s cubic-bezier(.24,1.6,.55,1) .23s,opacity .3s ease-out .23s}
+.cal.in .d.hit svg{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}
+.cal .d.hit path{fill:none;stroke:#ffc6bf;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 2}
 
 /* ---------- location ---------- */
 .place{font-family:var(--serif);font-size:clamp(26px,7vw,34px);margin-bottom:6px}
@@ -251,25 +244,25 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.ti,.sw{opacity:1!important;transform:none!important}
   .timeline::before,.divider{transform:none!important}
-  .petals{display:none}
+  .snowfall{display:none}
+  .cal .d.hit svg{transform:translate(-50%,-50%) rotate(-8deg);opacity:1}
 }
 </style>
 </head>
 <body class="locked">
 
-<!-- INTRO -->
 <div id="intro" role="button" tabindex="0" aria-label="Открыть приглашение">
-  <div class="door l"></div><div class="door r"></div>
   <div class="inner">
     <div class="pre">Вы приглашены</div>
-    <div class="seal"><span>D&amp;D</span></div>
+    <img class="seal" src="img/wax-seal-dd.webp" alt="DD">
     <div class="hint">нажмите на печать</div>
   </div>
 </div>
 
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+
 <!-- HERO -->
-<section id="hero" class="sec wine">
-  <div class="petals" id="petals" aria-hidden="true"></div>
+<section id="hero" class="sec wine" tabindex="-1">
   <div class="wrap">
     <svg class="cover-panel" viewBox="7 111 573 1004" preserveAspectRatio="none" aria-hidden="true">
       <image href="img/cover-velvet.png" width="589" height="1280"/>
@@ -298,7 +291,12 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
     <h2 class="title rv"><span class="cap">Д</span>орогие гости!</h2>
     <p class="lead rv d1">Один день в этом году будет для нас особенным, и мы хотим провести его в кругу близких и друзей! С большим удовольствием приглашаем Вас на замечательный праздник — нашу свадьбу!</p>
     <div class="date-big rv d2"><span>27</span><i></i><span>02</span><i></i><span>2027</span></div>
-    <div class="cal rv d2" id="cal"></div>
+    <div class="calendar-card rv d2">
+      <div class="calendar-content">
+        <h3 class="calendar-month" id="calendar-month">Февраль</h3>
+        <div class="cal" id="cal" role="group" aria-labelledby="calendar-month"></div>
+      </div>
+    </div>
   </div>
 </section>
 <div class="tear" data-from="cream" data-to="wine"></div>
@@ -383,7 +381,7 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
         <image href="img/swan-heart-source.png" width="736" height="1280" clip-path="url(#heart-outline)"/>
       </svg>
     </div>
-    <p class="lead">Вместо традиционных тостов за столом мы хотим сохранить ваши тёплые слова в особенном формате. Во время welcome-зоны у вас будет возможность записать видеопоздравление, к которому мы сможем возвращаться спустя годы 🤍.</p>
+    <p class="lead">Вместо традиционных тостов за столом мы хотим сохранить ваши тёплые слова в особенном формате. Во время welcome-зоны у вас будет возможность записать видеопоздравление, к которому мы сможем возвращаться спустя годы 🤍</p>
   </div>
 </section>
 <div class="tear" data-from="wine" data-to="cream"></div>
@@ -477,7 +475,7 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
   var first = (new Date(2027,1,1).getDay()+6)%7;
   for(var i=0;i<first;i++) html+='<div></div>';
   for(var d=1; d<=28; d++){
-    if(d===27) html += '<div class="d hit"><svg viewBox="0 0 32 29"><path fill="#4a0f17" d="M16 28.5C6 21 0 15.6 0 8.9 0 4 3.8 0 8.6 0c3 0 5.7 1.6 7.4 4 1.7-2.4 4.4-4 7.4-4C28.2 0 32 4 32 8.9c0 6.7-6 12.1-16 19.6z"/></svg><span>27</span></div>';
+    if(d===27) html += '<time class="d hit" datetime="2027-02-27" aria-label="27 февраля 2027 года, день свадьбы"><svg viewBox="0 0 34 31" aria-hidden="true"><path d="M17 29C12 25 2 17 2 10 2 2 12 0 17 7 22 0 32 2 32 10 32 17 22 25 17 29Z"/></svg>27</time>';
     else html += '<div class="d">'+d+'</div>';
   }
   cal.innerHTML = html;
@@ -488,10 +486,10 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
     return '<label class="chip"><input type="checkbox" name="drinks" value="'+n+'"><span>'+n+'</span></label>';
   }).join('');
 
-  /* petals */
+  /* snowfall */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce){
-    var box = document.getElementById('petals'), n = window.innerWidth < 600 ? 45 : 80;
+    var box = document.getElementById('snowfall'), n = window.innerWidth < 600 ? 32 : 54;
     for(var p=0;p<n;p++){
       var s = document.createElement('span'); s.className='flake';
       var crystal = p % 6 === 0;
@@ -501,7 +499,7 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
         s.textContent = p % 12 === 0 ? '❄' : '❅';
       }
       var dur = rnd(13,26);
-      s.style.cssText = 'left:'+rnd(0,100)+'%;width:'+size+'px;height:'+size+'px;--sway:'+rnd(10,40).toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+rnd(0,dur).toFixed(1)+'s;opacity:'+rnd(.45,.95).toFixed(2)+(crystal?';filter:none':'');
+      s.style.cssText = 'left:'+rnd(0,100)+'%;width:'+size+'px;height:'+size+'px;--sway:'+rnd(10,40).toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+rnd(0,dur).toFixed(1)+'s;opacity:'+rnd(.4,.83).toFixed(2);
       if(crystal) s.style.fontSize = size + "px";
       box.appendChild(s);
     }
@@ -512,20 +510,32 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
   function openIntro(){
     if(intro.classList.contains('open')) return;
     intro.classList.add('open');
+    intro.tabIndex = -1;
     document.body.classList.remove('locked');
-    setTimeout(function(){ intro.classList.add('gone'); revealHero(); }, reduce?0:1300);
-    setTimeout(revealHero, reduce?0:500);
+    if(!window.location.hash) window.scrollTo({top:0,behavior:'instant'});
+    var hero = document.getElementById('hero');
+    setTimeout(function(){
+      hero.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    }, reduce ? 0 : 500);
+    setTimeout(function(){
+      intro.hidden = true;
+      hero.focus({preventScroll:true});
+    }, reduce ? 0 : 1400);
   }
   intro.addEventListener('click', openIntro);
-  intro.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openIntro(); }});
-  function revealHero(){ document.querySelectorAll('#hero .rv').forEach(function(e){e.classList.add('in')}); }
+  intro.addEventListener('keydown', function(event){
+    if(event.key === 'Enter' || event.key === ' '){
+      event.preventDefault();
+      openIntro();
+    }
+  });
 
   /* scroll reveals */
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   }, {threshold:.18, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv, #timeline, #swatches, #cal').forEach(function(el){
-    if(el.closest('#hero')) return; io.observe(el);
+    if(!el.closest('#hero')) io.observe(el);
   });
 
   /* countdown */
