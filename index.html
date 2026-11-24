@@ -77,21 +77,37 @@ a{color:inherit}
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:.85}}
 
 /* ---------- hero ---------- */
-#hero{padding-top:64px;padding-bottom:64px;min-height:100svh;display:flex;align-items:center;justify-content:center}
+#hero{--cover-pad:clamp(10px,2.6vw,26px);padding:var(--cover-pad);min-height:100svh;background:#26080e;display:grid;place-items:center;isolation:isolate}
+#hero .wrap{width:min(100%,560px);min-height:calc(100svh - 2 * var(--cover-pad));padding:clamp(25px,5svh,54px) 8% 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}
+.cover-panel{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:clamp(16px,5vw,32px);box-shadow:0 12px 45px #150106}
+#hero .kicker{margin-bottom:9px;letter-spacing:.2em}
+#hero .names{font-size:clamp(34px,11vw,70px);margin:0 0 clamp(12px,3svh,24px);white-space:nowrap}
+#hero .frame.rect{width:min(66vw,340px,43svh);padding:0;aspect-ratio:3/4;isolation:isolate;overflow:hidden;border-radius:5px;background:none;filter:drop-shadow(0 8px 14px #210206)}
+.couple-photo{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero .frame.rect::after{content:"";position:absolute;inset:0;background:url("img/lace-frame-overlay.png") center/103% 102% no-repeat;pointer-events:none;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,17% 10%,27% 11%,37% 9%,45% 8%,53% 10%,62% 11%,72% 8%,82% 11%,85% 15%,89% 20%,91% 23%,88% 27%,85% 33%,86% 39%,91% 45%,89% 51%,85% 58%,86% 64%,91% 69%,89% 74%,85% 81%,89% 89%,81% 90%,72% 92%,65% 94%,56% 93%,47% 90%,40% 90%,31% 93%,24% 94%,15% 92%,10% 90%,13% 84%,15% 78%,14% 72%,11% 67%,11% 62%,15% 56%,15% 51%,13% 46%,11% 41%,14% 36%,17% 30%,16% 24%,11% 19%,13% 14%,17% 10%)}
+.cover-date{display:flex;align-items:center;gap:12px;margin-top:12px;font:500 clamp(17px,5vw,24px)/1.25 var(--serif);letter-spacing:.14em;white-space:nowrap}
+.cover-date::before,.cover-date::after{content:"";width:24px;height:1px;background:#d7a295;opacity:.62}
+#hero .tagline{margin-top:12px;font-size:clamp(11px,3vw,15px)}
+#hero .scroll-hint{margin-top:12px;width:18px;height:19px;border:0;border-radius:0}
+#hero .scroll-hint::after{width:10px;height:10px;top:0;background:none;border-right:1px solid var(--cream);border-bottom:1px solid var(--cream);transform:translate(-50%,0) rotate(45deg);animation:coverArrow 2.1s ease-in-out infinite}
+@keyframes coverArrow{50%{transform:translate(-50%,5px) rotate(45deg);opacity:.55}}
+#hero .petals{z-index:2}
+#hero .petals::before{display:none}
+.flake.crystal{border-radius:0;background:none;color:#fff1eb;text-align:center;line-height:1;text-shadow:0 0 8px #f7dfd2}
 .kicker{font-family:var(--serif);letter-spacing:.18em;text-transform:uppercase;font-size:clamp(16px,4.4vw,20px)}
 .names{font-family:var(--script);font-size:clamp(46px,13vw,74px);line-height:1.05;margin:4px 0 26px;font-weight:400}
 .names .amp{font-size:.8em;margin:0 .1em}
-.frame{position:relative;margin:0 auto}
+.frame{position:relative;margin:0 auto;animation:frameFloat 6s ease-in-out infinite}@keyframes frameFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .frame svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
 .frame.rect{width:min(74vw,330px)}
 .frame.oval{width:min(80vw,350px)}
-.tagline{font-family:var(--serif);text-transform:uppercase;letter-spacing:.06em;font-size:clamp(15px,4.1vw,21px);line-height:1.4;margin-top:30px}
+.tagline{ text-shadow:0 2px 12px rgba(0,0,0,.35);font-family:var(--serif);text-transform:uppercase;letter-spacing:.06em;font-size:clamp(15px,4.1vw,21px);line-height:1.4;margin-top:30px}
 .scroll-hint{margin:34px auto 0;width:22px;height:36px;border:1.5px solid rgba(251,246,234,.6);border-radius:12px;position:relative}
 .scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--cream);transform:translateX(-50%);animation:wheel 1.8s ease-in-out infinite}
 @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
 
 /* petals */
-.petals{position:absolute;inset:0;pointer-events:none;z-index:0}
+.petals{position:absolute;inset:0;pointer-events:none;z-index:0}.petals::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(36,3,9,.22));pointer-events:none}
 .flake{position:absolute;top:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,0) 72%);animation:snow linear infinite;will-change:transform}
 @keyframes snow{
   0%{transform:translate3d(0,-3vh,0)}
@@ -155,8 +171,13 @@ a{color:inherit}
 .note{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.6vw,20px);color:var(--ink)}
 
 /* ---------- wishes ---------- */
-.divider{width:1.5px;height:66px;background:var(--cream);margin:26px auto;opacity:.85;transform-origin:top;transform:scaleY(0);transition:transform 1s .3s}
-.in .divider,.divider.in{transform:scaleY(1)}
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:22px auto;min-height:68px;transform:scale(.88);transition:transform .8s .2s}
+.divider svg{display:block;height:auto;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.wish-swan{width:104px;animation:swanFloat 4.5s ease-in-out infinite}
+.wish-heart{width:66px;animation:heartGlow 3.4s ease-in-out infinite}
+@keyframes swanFloat{50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes heartGlow{50%{transform:translateY(2px) scale(1.07)}}
+.in .divider,.divider.in{transform:scale(1)}
 
 /* ---------- rsvp ---------- */
 form{max-width:460px;margin:34px auto 0;text-align:left}
@@ -203,6 +224,29 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
 
+/* Collage ornaments */
+.ornament{display:grid;place-items:center;pointer-events:none}
+.ornament svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 5px rgba(58,21,25,.18))}
+.ornament-butterfly{width:clamp(48px,13vw,70px);margin:0 auto 18px}
+.ornament-butterfly svg{animation:butterfly-drift 6s ease-in-out infinite}
+.ornament-orchids{width:clamp(72px,19vw,108px);margin:26px auto 0}
+.ornament-orchids svg{transform-origin:55% 85%;animation:orchid-sway 7s ease-in-out infinite}
+.ornament-flower{width:clamp(50px,13vw,76px);margin:42px auto 16px}
+.ornament-flower svg{animation:flower-turn 8s ease-in-out infinite}
+@keyframes butterfly-drift{
+  0%,100%{transform:translate(0,0) rotate(-7deg) scaleX(1)}
+  40%{transform:translate(7px,-7px) rotate(8deg) scaleX(.92)}
+  65%{transform:translate(3px,-5px) rotate(1deg) scaleX(.98)}
+}
+@keyframes orchid-sway{
+  0%,100%{transform:rotate(-4deg)}
+  50%{transform:rotate(5deg) translateY(-3px)}
+}
+@keyframes flower-turn{
+  0%,100%{transform:rotate(-6deg) scale(.97)}
+  50%{transform:rotate(9deg) scale(1.04)}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.ti,.sw{opacity:1!important;transform:none!important}
@@ -225,23 +269,17 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
 
 <!-- HERO -->
 <section id="hero" class="sec wine">
-  <div class="petals" id="petals"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="wrap">
+    <svg class="cover-panel" viewBox="7 111 573 1004" preserveAspectRatio="none" aria-hidden="true">
+      <image href="img/cover-velvet.png" width="589" height="1280"/>
+    </svg>
     <div class="kicker rv">Wedding day</div>
     <h1 class="names rv d1">Daria <span class="amp">&amp;</span> Daniil</h1>
     <div class="frame rect rv d2">
-      <svg viewBox="0 0 300 380" aria-label="Фото пары">
-        <defs><clipPath id="cpRect"><rect x="29" y="29" width="242" height="322" rx="2"/></clipPath></defs>
-        <g class="lace" fill="none" stroke-linecap="round">
-          <rect x="4" y="4" width="292" height="372" rx="10" stroke="var(--lace)" stroke-width="3" stroke-dasharray="0 13" pathLength="1326" opacity=".9"/>
-          <rect x="14" y="14" width="272" height="352" rx="6" stroke="var(--lace)" stroke-width="18" stroke-dasharray="0 13" pathLength="1248"/>
-          <rect x="22" y="22" width="256" height="336" rx="3" stroke="var(--lace)" stroke-width="16"/>
-          <rect x="21" y="21" width="258" height="338" rx="3" stroke="#5a1720" stroke-width="3.6" stroke-dasharray="4 7" pathLength="1188" opacity=".85"/>
-          <rect x="27" y="27" width="246" height="326" rx="2" stroke="#c9b9a0" stroke-width="1"/>
-        </g>
-        <image href="img/couple.jpg" x="29" y="29" width="242" height="322" preserveAspectRatio="xMidYMid slice" clip-path="url(#cpRect)"/>
-      </svg>
+      <img class="couple-photo" src="img/couple.jpg" alt="Дарья и Даниил">
     </div>
+    <time class="cover-date rv d2" datetime="2027-02-27">27 · 02 · 2027</time>
     <p class="tagline rv d3">История, которую невозможно<br>рассказать без тех, кого любишь</p>
     <div class="scroll-hint rv d3" aria-hidden="true"></div>
   </div>
@@ -251,6 +289,12 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
 <!-- DEAR GUESTS -->
 <section class="sec cream" id="guests">
   <div class="wrap">
+    <div class="ornament ornament-butterfly rv" aria-hidden="true">
+      <svg viewBox="309 590 204 179">
+        <defs><clipPath id="butterfly-shape"><path d="M415 644 Q423 615 442 599 Q457 587 465 597 Q468 604 458 606 Q439 607 426 647 Q462 607 497 604 Q514 601 510 618 Q508 636 475 650 Q482 660 469 669 L461 674 Q479 691 479 708 Q479 723 464 734 Q478 749 490 754 Q497 764 485 764 Q471 761 454 741 Q440 747 415 710 Q394 746 374 741 Q363 756 343 765 Q332 770 335 757 Q352 742 357 731 Q335 728 348 702 Q351 691 365 678 Q345 679 345 651 Q313 637 311 620 Q309 605 325 604 Q364 598 402 639 Q392 608 370 604 Q359 610 360 600 Q366 587 379 593 Q402 602 415 644 Z"/></clipPath></defs>
+        <image href="img/swan-heart-source.png" width="736" height="1280" clip-path="url(#butterfly-shape)"/>
+      </svg>
+    </div>
     <h2 class="title rv"><span class="cap">Д</span>орогие гости!</h2>
     <p class="lead rv d1">Один день в этом году будет для нас особенным, и мы хотим провести его в кругу близких и друзей! С большим удовольствием приглашаем Вас на замечательный праздник — нашу свадьбу!</p>
     <div class="date-big rv d2"><span>27</span><i></i><span>02</span><i></i><span>2027</span></div>
@@ -311,6 +355,12 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
     </div>
     <span class="sw-label rv">шоколадный · бордовый · чёрный · тёмно-синий · тёмно-серый · изумрудный</span>
     <p class="note rv d1">*для мужчин допускается классический светлый верх</p>
+    <div class="ornament ornament-orchids rv" aria-hidden="true">
+      <svg viewBox="452 307 272 254">
+        <defs><clipPath id="orchid-shape"><path d="M457 467 Q457 444 478 447 L487 451 Q477 415 497 400 Q514 387 525 417 L530 436 Q550 422 568 432 L571 418 Q565 406 584 395 Q595 387 602 383 Q579 388 590 366 Q604 351 628 357 Q626 329 644 313 Q656 303 665 316 Q678 339 670 366 Q700 352 718 370 Q727 384 710 395 Q698 401 685 399 Q695 416 685 429 Q679 439 671 442 Q696 446 688 465 Q684 478 667 480 Q687 504 679 520 Q668 536 646 534 Q617 540 602 520 Q604 541 590 555 Q574 565 554 539 Q535 550 511 548 Q481 565 476 542 Q474 523 483 503 Q461 493 457 467 Z"/></clipPath></defs>
+        <image href="img/swan-heart-source.png" width="736" height="1280" clip-path="url(#orchid-shape)"/>
+      </svg>
+    </div>
   </div>
 </section>
 <div class="tear" data-from="cream" data-to="wine"></div>
@@ -320,8 +370,20 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
   <div class="wrap rv">
     <h2 class="title"><span class="cap">П</span>ожелания</h2>
     <p class="lead">Будем очень признательны, если вместо букетов вы подарите бутылочку вашего любимого алкоголя, которая будет напоминать нам об этом дне</p>
-    <div class="divider"></div>
+    <div class="divider" aria-hidden="true">
+      <svg class="wish-swan" viewBox="192 80 279 224">
+        <defs><clipPath id="swan-outline"><path d="M196 198 Q198 192 205 198 L233 211 Q213 194 215 181 Q206 178 211 165 Q209 155 222 145 Q225 131 245 124 Q282 109 312 117 Q342 119 354 143 Q364 162 372 183 L385 195 Q376 177 377 143 Q375 116 389 96 Q401 80 423 82 Q445 82 458 98 Q474 114 466 135 Q463 143 458 148 Q455 167 450 170 Q443 170 441 153 L439 131 Q439 119 430 111 Q420 103 410 109 Q393 119 399 146 Q404 171 421 190 Q431 199 442 211 Q458 230 458 253 Q462 278 436 290 Q411 301 365 301 L301 299 Q267 297 249 284 Q228 266 216 244 Q205 224 196 198 Z"/></clipPath></defs>
+        <image href="img/swan-heart-source.png" width="736" height="1280" clip-path="url(#swan-outline)"/>
+      </svg>
+    </div>
     <p class="lead">Дорогие гости, на нашем торжестве не планируются денежные развлечения и конкурсы</p>
+    <div class="divider" aria-hidden="true">
+      <svg class="wish-heart" viewBox="239 313 224 211">
+        <defs><clipPath id="heart-outline"><path d="M349 339 C333 321 319 315 298 316 C272 317 253 332 245 356 C237 380 245 411 260 440 C276 470 305 501 344 520 C377 505 409 479 432 450 C454 423 465 393 458 367 C452 342 435 326 414 321 C388 315 368 325 349 339 Z"/></clipPath></defs>
+        <image href="img/swan-heart-source.png" width="736" height="1280" clip-path="url(#heart-outline)"/>
+      </svg>
+    </div>
+    <p class="lead">Вместо традиционных тостов за столом мы хотим сохранить ваши тёплые слова в особенном формате. Во время welcome-зоны у вас будет возможность записать видеопоздравление, к которому мы сможем возвращаться спустя годы 🤍.</p>
   </div>
 </section>
 <div class="tear" data-from="wine" data-to="cream"></div>
@@ -367,7 +429,13 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
       <span class="soon">Чат будет доступен позже</span>
     </div>
 
-    <h2 class="title rv" style="margin-top:76px"><span class="cap">Д</span>о скорой встречи!</h2>
+    <div class="ornament ornament-flower rv" aria-hidden="true">
+      <svg viewBox="473 800 241 244">
+        <defs><clipPath id="cream-flower-shape"><path d="M563 853 Q547 820 569 810 L579 811 Q591 795 605 807 Q627 811 634 850 Q650 824 669 830 Q692 828 702 850 Q716 871 704 900 Q697 916 667 931 Q692 938 699 961 Q709 979 695 1000 Q692 1023 671 1029 Q651 1047 629 1037 Q609 1032 592 994 Q580 1038 558 1039 Q540 1047 525 1030 Q506 1023 506 1000 Q502 981 519 957 Q492 961 480 943 Q471 926 478 912 Q469 892 485 881 Q492 858 518 859 Q539 854 552 874 L539 843 Q539 834 546 834 Z"/></clipPath></defs>
+        <image href="img/swan-heart-source.png" width="736" height="1280" clip-path="url(#cream-flower-shape)"/>
+      </svg>
+    </div>
+    <h2 class="title rv"><span class="cap">Д</span>о скорой встречи!</h2>
     <div class="count rv d1" id="count">
       <div><b id="cd">00</b><small>дней</small></div>
       <div><b id="ch">00</b><small>часов</small></div>
@@ -426,9 +494,15 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
     var box = document.getElementById('petals'), n = window.innerWidth < 600 ? 45 : 80;
     for(var p=0;p<n;p++){
       var s = document.createElement('span'); s.className='flake';
-      var size = Math.random()<.15 ? rnd(6,9) : rnd(2,5);       // крупные снежинки ближе — падают быстрее
-      var dur = 22 - size*1.4 + rnd(-2,3);
-      s.style.cssText = 'left:'+rnd(0,100)+'%;width:'+size+'px;height:'+size+'px;--sway:'+rnd(10,40).toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+rnd(0,dur).toFixed(1)+'s;opacity:'+rnd(.45,.95).toFixed(2)+(size>6?';filter:blur(.6px)':'');
+      var crystal = p % 6 === 0;
+      var size = crystal ? rnd(10,17) : rnd(2,5);
+      if(crystal){
+        s.classList.add('crystal');
+        s.textContent = p % 12 === 0 ? '❄' : '❅';
+      }
+      var dur = rnd(13,26);
+      s.style.cssText = 'left:'+rnd(0,100)+'%;width:'+size+'px;height:'+size+'px;--sway:'+rnd(10,40).toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+rnd(0,dur).toFixed(1)+'s;opacity:'+rnd(.45,.95).toFixed(2)+(crystal?';filter:none':'');
+      if(crystal) s.style.fontSize = size + "px";
       box.appendChild(s);
     }
   }
@@ -500,3 +574,10 @@ footer p{font-family:var(--serif);letter-spacing:.3em;font-size:14px;opacity:.75
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
